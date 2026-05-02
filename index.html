@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Two Pages in One HTML</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .page {
+            display: none;
+        }
+        .page.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+    <!-- Page 1 -->
+    <div id="page1" class="page active">
+        <div class="max-w-2xl mx-auto mt-20 bg-white p-10 rounded-2xl shadow-xl">
+            <h1 class="text-4xl font-bold text-blue-600 mb-6">This is Page 1</h1>
+            <p class="text-lg mb-8">Welcome to the first page.</p>
+            
+            <button onclick="goToPage('page2')" 
+                    class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-xl text-lg font-medium transition">
+                Go to Page 2 →
+            </button>
+        </div>
+    </div>
+
+    <!-- Page 2 -->
+    <div id="page2" class="page">
+        <div class="max-w-2xl mx-auto mt-20 bg-white p-10 rounded-2xl shadow-xl">
+            <h1 class="text-4xl font-bold text-purple-600 mb-6">This is Page 2</h1>
+            <p class="text-lg mb-8">You are now on the second page.</p>
+            
+            <button onclick="goToPage('page1')" 
+                    class="bg-purple-600 hover:bg-purple-700 text-white px-8 py-4 rounded-xl text-lg font-medium transition">
+                ← Go Back to Page 1
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function goToPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show the selected page
+            document.getElementById(pageId).classList.add('active');
+        }
+    </script>
+
+</body>
+</html>
